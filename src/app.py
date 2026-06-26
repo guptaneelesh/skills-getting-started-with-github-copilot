@@ -38,6 +38,42 @@ activities = {
         "schedule": "Mondays, Wednesdays, Fridays, 2:00 PM - 3:00 PM",
         "max_participants": 30,
         "participants": ["john@mergington.edu", "olivia@mergington.edu"]
+    },
+    "Basketball Team": {
+        "description": "Join the school basketball team for drills and games",
+        "schedule": "Mondays, Wednesdays, 4:00 PM - 6:00 PM",
+        "max_participants": 15,
+        "participants": ["sophia@mergington.edu", "michael@mergington.edu"]
+    },
+    "Soccer Club": {
+        "description": "Practice soccer skills and scrimmage with teammates",
+        "schedule": "Tuesdays, Thursdays, 4:30 PM - 6:00 PM",
+        "max_participants": 18,
+        "participants": ["daniel@mergington.edu", "olivia@mergington.edu"]
+    },
+    "Art Workshop": {
+        "description": "Explore painting, drawing, and sculpture techniques",
+        "schedule": "Wednesdays, 3:30 PM - 5:00 PM",
+        "max_participants": 16,
+        "participants": ["emma@mergington.edu", "john@mergington.edu"]
+    },
+    "Drama Club": {
+        "description": "Work on acting, stagecraft, and school theater productions",
+        "schedule": "Fridays, 4:00 PM - 6:00 PM",
+        "max_participants": 20,
+        "participants": ["sophia@mergington.edu", "daniel@mergington.edu"]
+    },
+    "Science Olympiad": {
+        "description": "Prepare for science competitions with lab and problem-solving events",
+        "schedule": "Thursdays, 3:30 PM - 5:00 PM",
+        "max_participants": 14,
+        "participants": ["michael@mergington.edu", "emma@mergington.edu"]
+    },
+    "Debate Society": {
+        "description": "Practice public speaking and debate topics with peers",
+        "schedule": "Tuesdays, 4:00 PM - 5:30 PM",
+        "max_participants": 18,
+        "participants": ["olivia@mergington.edu", "john@mergington.edu"]
     }
 }
 
@@ -62,6 +98,11 @@ def signup_for_activity(activity_name: str, email: str):
     # Get the specific activity
     activity = activities[activity_name]
 
+
+    # Validate student is not already signed up
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400, detail="Student already signed up for this activity")
+    
     # Add student
     activity["participants"].append(email)
     return {"message": f"Signed up {email} for {activity_name}"}
